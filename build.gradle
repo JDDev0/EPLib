@@ -180,7 +180,7 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             artifactId "eplib-26.1.x-neoforge"
-            version project.mod_version.split("\\+")[0]
+            version project.mod_version.split("\\+")[0] + (project.mod_version.contains("dev")?"-SNAPSHOT":"")
 
             from components.java
         }
