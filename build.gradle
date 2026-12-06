@@ -20,7 +20,7 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // Default run configurations.
 // These can be tweaked, removed, or duplicated as needed.
@@ -89,7 +89,7 @@ runs {
         systemProperty 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
     }
 
-    clientData {
+    data {
         // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
         // workingDirectory project.file('run-data')
 
@@ -102,11 +102,6 @@ runs {
 
         // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
         arguments '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-    }
-
-    serverData {
-        // Change run folder location
-        workingDirectory project.file('run')
     }
 }
 
@@ -179,7 +174,7 @@ afterEvaluate {
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifactId "eplib-26.1.x-neoforge"
+            artifactId "eplib-1.21.1-neoforge"
             version project.mod_version.split("\\+")[0]
 
             from components.java
@@ -203,7 +198,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 publishMods {
-    displayName = "EPLib - " + "26.1.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
+    displayName = "EPLib - " + "1.21.1" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
     type = STABLE
     file = jar.archiveFile
@@ -215,7 +210,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "3MQG8A79"
-            minecraftVersionList("26.1, 26.1.1, 26.1.2")
+            minecraftVersionList("1.21.1")
         }
     }
 
@@ -223,10 +218,10 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1842552"
-            minecraftVersionList("26.1, 26.1.1, 26.1.2")
+            minecraftVersionList("1.21.1")
             client = true
             server = true
-            javaVersions.add(JavaVersion.VERSION_25)
+            javaVersions.add(JavaVersion.VERSION_21)
         }
     }
 }
