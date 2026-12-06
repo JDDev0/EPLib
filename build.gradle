@@ -106,7 +106,8 @@ afterEvaluate {
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifactId base.archivesName.get()
+            artifactId "eplib-26.3.x-fabric"
+            version project.mod_version.split("\\+")[0]
 
             from components.java
         }
