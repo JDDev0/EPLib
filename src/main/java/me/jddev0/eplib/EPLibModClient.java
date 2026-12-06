@@ -1,10 +1,8 @@
 package me.jddev0.eplib;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
+import net.fabricmc.api.ClientModInitializer;
 
-@Mod(value = "eplib", dist = Dist.CLIENT)
-public class EPLibModClient {
-    public EPLibModClient(IEventBus modEventBus) {}
+public class EPLibModClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {}
 }

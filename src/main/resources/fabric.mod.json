@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "eplib",
+	"version": "${version}",
+	"name": "EPLib",
+	"description": "This is a library mod used by Energized Power and others.",
+	"authors": [
+		"JDDev0"
+	],
+	"contact": {
+		"homepage": "https://github.com/JDDev0/EBLib",
+		"sources": "https://github.com/JDDev0/EBLib",
+		"issues": "https://github.com/JDDev0/EBLib/issues",
+		"email": "jddev0@dorneger.at"
+	},
+	"license": "MIT",
+	"icon": "assets/eplib/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.jddev0.eplib.EPLibMod"
+		],
+		"client": [
+			"me.jddev0.eplib.EPLibModClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

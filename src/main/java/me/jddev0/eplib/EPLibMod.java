@@ -1,9 +1,8 @@
 package me.jddev0.eplib;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
+import net.fabricmc.api.ModInitializer;
 
-@Mod("eplib")
-public class EPLibMod {
-    public EPLibMod(IEventBus modEventBus) {}
+public class EPLibMod implements ModInitializer {
+    @Override
+    public void onInitialize() {}
 }

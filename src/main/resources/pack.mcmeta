@@ -1,0 +1,8 @@
+{
+    "pack": {
+        "description": "Resources used for EPLib",
+        "pack_format": 61,
+        "forge:resource_pack_format": 46,
+        "forge:data_pack_format": 61
+    }
+}
