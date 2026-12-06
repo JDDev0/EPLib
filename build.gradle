@@ -106,7 +106,7 @@ afterEvaluate {
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifactId "eplib-26.3.x-fabric"
+            artifactId "eplib-26.1.x-fabric"
             version project.mod_version.split("\\+")[0]
 
             from components.java
@@ -126,7 +126,7 @@ publishing {
 }
 
 publishMods {
-    displayName = "EPLib - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
+    displayName = "EPLib - " + "26.1.x" + " - v" + project.mod_version.split("\\+")[0] + " [Fabric]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
     type = STABLE
     file = jar.archiveFile
@@ -138,7 +138,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "3MQG8A79"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.1, 26.1.1, 26.1.2")
             requires("fabric-api")
         }
     }
@@ -147,7 +147,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1842552"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.1, 26.1.1, 26.1.2")
             requires("fabric-api")
             client = true
             server = true
