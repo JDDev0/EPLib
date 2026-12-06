@@ -106,7 +106,7 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             artifactId "eplib-1.21.1-fabric"
-            version project.mod_version.split("\\+")[0]
+            version project.mod_version.split("\\+")[0] + (project.mod_version.contains("dev")?"-SNAPSHOT":"")
 
             from components.java
         }
