@@ -11,4 +11,4 @@ This is a library mod for JDDev0's mods. It contains common code (helpers, utili
 
 ## Supported versions:
 Mod version: MC version
-- 0.1.x: 26.3.x, 26.1.x, 1.21.1
+- 0.1.x: 26.4.x, 26.3.x, 26.1.x, 1.21.1
