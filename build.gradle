@@ -179,7 +179,7 @@ afterEvaluate {
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifactId "eplib-26.3.x-neoforge"
+            artifactId "eplib-26.4.x-neoforge"
             version project.mod_version.split("\\+")[0] + (project.mod_version.contains("dev")?"-SNAPSHOT":"")
 
             from components.java
@@ -203,7 +203,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 publishMods {
-    displayName = "EPLib - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
+    displayName = "EPLib - " + "26.4.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
     type = STABLE
     file = jar.archiveFile
@@ -215,7 +215,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "3MQG8A79"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
         }
     }
 
@@ -223,7 +223,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1842552"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             client = true
             server = true
             javaVersions.add(JavaVersion.VERSION_25)
