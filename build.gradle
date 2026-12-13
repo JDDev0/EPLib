@@ -183,11 +183,14 @@ publishing {
 
     repositories {
         maven {
-            name "github_packages"
-            url uri("https://maven.pkg.github.com/JDDev0/EPLib")
+            name "jddev0"
+            url "https://maven.jddev0.com/" + (project.mod_version.contains("dev")?"snapshots":"releases")
             credentials {
-                username = project.hasProperty("GITHUB_USERNAME")?getProperty("GITHUB_USERNAME"):"" as String
-                password = project.hasProperty("GITHUB_TOKEN")?getProperty("GITHUB_TOKEN"):"" as String
+                username = project.hasProperty("JDDEV0_MAVEN_USERNAME")?getProperty("JDDEV0_MAVEN_USERNAME"):"" as String
+                password = project.hasProperty("JDDEV0_MAVEN_TOKEN")?getProperty("JDDEV0_MAVEN_TOKEN"):"" as String
+            }
+            authentication {
+                basic(BasicAuthentication)
             }
         }
     }
