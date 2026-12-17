@@ -218,7 +218,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "3MQG8A79"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
         }
     }
 
@@ -226,7 +226,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "1842552"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
             client = true
             server = true
             javaVersions.add(JavaVersion.VERSION_25)
